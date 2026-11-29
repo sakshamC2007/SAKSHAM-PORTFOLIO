@@ -149,17 +149,10 @@ document.addEventListener('DOMContentLoaded', () => {
       : projects.filter(p => p.category === filter);
 
     projectGrid.innerHTML = filtered.map(project => {
-      const hasLinks = Boolean(project.liveUrl || project.repoUrl);
       const mediaHTML = project.mediaType !== 'placeholder'
         ? `<div class="card-media">${buildMediaHTML(project, false)}</div>`
         : '';
       const tagsHTML = project.stack.map(tech => `<span class="tag">${tech}</span>`).join('');
-      const linksHTML = hasLinks
-        ? `<div class="card-links">
-            ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="card-link card-link-live">Live Site ↗</a>` : ''}
-            ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>` : ''}
-          </div>`
-        : '';
 
       return `
         <article class="project-card" data-id="${project.id}" tabindex="0" role="button" aria-label="Open details for ${project.title}">
@@ -172,7 +165,6 @@ document.addEventListener('DOMContentLoaded', () => {
             <h3>${project.title}</h3>
             <p>${project.summary}</p>
             <div class="tag-list">${tagsHTML}</div>
-            ${linksHTML}
           </div>
         </article>
       `;
@@ -191,10 +183,6 @@ document.addEventListener('DOMContentLoaded', () => {
           openProjectModal(card.dataset.id);
         }
       });
-    });
-
-    projectGrid.querySelectorAll('.card-link').forEach(link => {
-      link.addEventListener('click', (e) => e.stopPropagation());
     });
   }
 
