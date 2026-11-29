@@ -23,14 +23,14 @@ const projects = [
     repoUrl: 'https://github.com/satyamkashyap08/BUILD-JUST-PUSH'
   },
   {
-    id: 'spendwise-fintech',
-    title: 'SpendWise — Personal Expense & Budget Tracker',
+    id: 'pocketpulse',
+    title: 'PocketPulse — Personal Finance & Expense Tracker',
     category: 'web',
     categoryLabel: 'Web & Apps',
     summary:
       'Multi-page personal finance and expense-tracking web app with interactive charts comparing ideal budget targets against actual spending.',
     description:
-      'Built a clean, privacy-first personal expense tracker adapted from the SpendWise concept. Lets users log daily transactions, organize budgets across categories, and visualize actual versus ideal spending patterns through interactive client-side graphs without external payment dependencies.',
+      'Built a clean, privacy-first personal finance web application that lets users log daily transactions, organize budgets across categories, and visualize actual versus ideal spending patterns through interactive client-side graphs without external payment dependencies.',
     stack: ['HTML5', 'CSS3', 'JavaScript', 'Data Visualization', 'LocalStorage'],
     highlights: [
       'Interactive visual graphs comparing ideal budget allocations against actual spending.',
@@ -38,9 +38,9 @@ const projects = [
       'Zero payment-gateway bloat—fast, self-contained client-side financial tracking.'
     ],
     mediaType: 'placeholder',
-    mediaSrc: 'assets/spendwise-demo.png',
-    liveUrl: '', // Paste your Render live URL here once deployed
-    repoUrl: ''  // Paste your GitHub repository URL here when ready
+    mediaSrc: 'assets/pocketpulse-demo.png',
+    liveUrl: 'https://fintech-app-7jot.onrender.com',
+    repoUrl: 'https://github.com/sakshamC2007/FINTECH-APP'
   },
   {
     id: 'focusflow',
