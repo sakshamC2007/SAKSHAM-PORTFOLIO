@@ -23,6 +23,26 @@ const projects = [
     repoUrl: 'https://github.com/satyamkashyap08/BUILD-JUST-PUSH'
   },
   {
+    id: 'spendwise-fintech',
+    title: 'SpendWise — Personal Expense & Budget Tracker',
+    category: 'web',
+    categoryLabel: 'Web & Apps',
+    summary:
+      'Multi-page personal finance and expense-tracking web app with interactive charts comparing ideal budget targets against actual spending.',
+    description:
+      'Built a clean, privacy-first personal expense tracker adapted from the SpendWise concept. Lets users log daily transactions, organize budgets across categories, and visualize actual versus ideal spending patterns through interactive client-side graphs without external payment dependencies.',
+    stack: ['HTML5', 'CSS3', 'JavaScript', 'Data Visualization', 'LocalStorage'],
+    highlights: [
+      'Interactive visual graphs comparing ideal budget allocations against actual spending.',
+      'Multi-page navigation flow with categorized expense logging and instant balance updates.',
+      'Zero payment-gateway bloat—fast, self-contained client-side financial tracking.'
+    ],
+    mediaType: 'placeholder',
+    mediaSrc: 'assets/spendwise-demo.png',
+    liveUrl: '', // Paste your Render live URL here once deployed
+    repoUrl: ''  // Paste your GitHub repository URL here when ready
+  },
+  {
     id: 'focusflow',
     title: 'FocusFlow — Botanical Focus & Task Timer',
     category: 'web',
