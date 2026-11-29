@@ -188,25 +188,8 @@ function renderProjects(filter = 'all') {
     });
   });
 
-  // Prevent card link clicks from also opening the project detail modal
   document.querySelectorAll('.card-link').forEach(link => {
     link.addEventListener('click', (e) => e.stopPropagation());
-  });
-}
-
-  document.querySelectorAll('.project-card').forEach(card => {
-    card.addEventListener('click', () => openProjectModal(card.dataset.id));
-    card.addEventListener('mousemove', (e) => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
-      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
-    });
-    card.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        e.preventDefault();
-        openProjectModal(card.dataset.id);
-      }
-    });
   });
 }
 
@@ -248,7 +231,6 @@ function openProjectModal(projectId) {
   const tagsContainer = document.getElementById('modal-tags');
   tagsContainer.innerHTML = project.stack.map(tech => `<span class="tag">${tech}</span>`).join('');
 
-  // Show Live Website button when liveUrl is provided
   const liveLink = document.getElementById('modal-live-link');
   if (liveLink) {
     if (project.liveUrl) {
@@ -259,7 +241,6 @@ function openProjectModal(projectId) {
     }
   }
 
-  // Show GitHub Source button when repoUrl is provided
   const repoLink = document.getElementById('modal-repo-link');
   if (repoLink) {
     if (project.repoUrl) {
