@@ -208,7 +208,7 @@ const projectModal = document.getElementById('project-modal');
 const closeModalBtn = document.getElementById('close-modal');
 const closeModalSecondaryBtn = document.getElementById('close-modal-secondary');
 
-function openProjectModal(projectId) {
+function openProjectModal(projectId) 
   const project = projects.find(p => p.id === projectId);
   if (!project || !projectModal) return;
 
