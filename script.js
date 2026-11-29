@@ -147,22 +147,52 @@ function renderProjects(filter = 'all') {
     ? projects
     : projects.filter(p => p.category === filter);
 
-  projectGrid.innerHTML = filtered.map(project => `
-    <article class="project-card" data-id="${project.id}" tabindex="0" role="button" aria-label="Open details for ${project.title}">
-      ${project.mediaType !== 'placeholder' ? `<div class="card-media">${buildMediaHTML(project, false)}</div>` : ''}
-      <div class="card-body">
-        <div class="card-top">
-          <span class="card-category">${project.categoryLabel}</span>
-          <span class="card-arrow">↗</span>
+  projectGrid.innerHTML = filtered.map(project => {
+    const hasLinks = project.liveUrl || project.repoUrl;
+    return `
+      <article class="project-card" data-id="${project.id}" tabindex="0" role="button" aria-label="Open details for ${project.title}">
+        ${project.mediaType !== 'placeholder' ? `<div class="card-media">${buildMediaHTML(project, false)}</div>` : ''}
+        <div class="card-body">
+          <div class="card-top">
+            <span class="card-category">${project.categoryLabel}</span>
+            <span class="card-arrow" title="View project details">↗</span>
+          </div>
+          <h3>${project.title}</h3>
+          <p>${project.summary}</p>
+          <div class="tag-list">
+            ${project.stack.map(tech => `<span class="tag">${tech}</span>`).join('')}
+          </div>
+          ${hasLinks ? `
+            <div class="card-links">
+              ${project.liveUrl ? `<a href="${project.liveUrl}" target="_blank" rel="noopener noreferrer" class="card-link card-link-live">Live Site ↗</a>` : ''}
+              ${project.repoUrl ? `<a href="${project.repoUrl}" target="_blank" rel="noopener noreferrer" class="card-link">GitHub ↗</a>` : ''}
+            </div>
+          ` : ''}
         </div>
-        <h3>${project.title}</h3>
-        <p>${project.summary}</p>
-        <div class="tag-list">
-          ${project.stack.map(tech => `<span class="tag">${tech}</span>`).join('')}
-        </div>
-      </div>
-    </article>
-  `).join('');
+      </article>
+    `;
+  }).join('');
+
+  document.querySelectorAll('.project-card').forEach(card => {
+    card.addEventListener('click', () => openProjectModal(card.dataset.id));
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+      card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+    });
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openProjectModal(card.dataset.id);
+      }
+    });
+  });
+
+  // Prevent card link clicks from also opening the project detail modal
+  document.querySelectorAll('.card-link').forEach(link => {
+    link.addEventListener('click', (e) => e.stopPropagation());
+  });
+}
 
   document.querySelectorAll('.project-card').forEach(card => {
     card.addEventListener('click', () => openProjectModal(card.dataset.id));
