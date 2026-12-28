@@ -1,3 +1,20 @@
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overscroll-behavior-y: auto;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  overflow-x: clip;
+  background-color: var(--bg);
+  color: var(--text);
+  overscroll-behavior-y: auto;
+}
 /* =========================================
 1. Design Tokens & Reset
    ========================================= */
