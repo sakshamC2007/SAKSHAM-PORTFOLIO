@@ -1,3 +1,32 @@
+// Smooth rubber-band overscroll bounce on desktop/mobile
+const mainEl = document.querySelector('main');
+if (mainEl) {
+  let pull = 0;
+  let rafId = null;
+
+  const resetPull = () => {
+    mainEl.style.transition = 'transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)';
+    mainEl.style.transform = 'translateY(0px)';
+    pull = 0;
+  };
+
+  window.addEventListener('wheel', (e) => {
+    const atTop = window.scrollY <= 0 && e.deltaY < 0;
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 1 &&
+      e.deltaY > 0;
+
+    if (atTop || atBottom) {
+      mainEl.style.transition = 'none';
+      // Dampen the pull so it feels elastic, capped at 36px
+      pull = Math.max(-36, Math.min(36, pull - e.deltaY * 0.18));
+      mainEl.style.transform = `translateY(${pull}px)`;
+
+      clearTimeout(rafId);
+      rafId = setTimeout(resetPull, 90);
+    }
+  }, { passive: true });
+}
 document.addEventListener('DOMContentLoaded', () => {
   // =========================================
   // 1. Project Data
