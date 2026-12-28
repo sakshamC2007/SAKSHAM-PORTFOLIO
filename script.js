@@ -312,8 +312,8 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Go to Contact', shortcut: 'SEC 04', action: () => scrollToSection('#contact') },
     { label: 'Switch Dark / Light Theme', shortcut: 'THEME', action: () => toggleTheme() },
     { label: 'Copy Email Address', shortcut: 'EMAIL', action: () => copyEmail('sakshamc2707@gmail.com', document.getElementById('copy-email-hero')) },
-    { label: 'Open GitHub Profile', shortcut: 'LINK', action: () => window.open('https://github.com/sakshamC2007', '_blank', 'noopener') },
-    { label: 'Open LinkedIn Profile', shortcut: 'LINK', action: () => window.open('https://www.linkedin.com/in/saksham-chauhan-564a623b9', '_blank', 'noopener') }
+    { label: 'Open GitHub Profile', shortcut: 'LINK', action: () => window.open('https://github.com/sakshamC2007', '_blank', 'noopener,noreferrer')},
+    { label: 'Open LinkedIn Profile', shortcut: 'LINK', action: () =>window.open('https://www.linkedin.com/in/saksham-chauhan-564a623b9', '_blank', 'noopener,noreferrer')}
   ];
 
   function scrollToSection(selector) {
