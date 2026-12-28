@@ -1,3 +1,159 @@
+/* ... existing code ... */
+@media (max-width: 768px) {
+.project-grid {
+grid-template-columns: 1fr;
+}
+
+.nav-inner {
+height: auto;
+flex-wrap: wrap;
+gap: 0.5rem;
+padding-top: 0.65rem;
+padding-bottom: 0.65rem;
+}
+
+.brand-btn {
+font-size: 0.9rem;
+padding: 0.25rem 0.25rem;
+}
+
+.nav-actions {
+gap: 0.4rem;
+}
+
+#theme-toggle-label {
+display: none;
+}
+
+.theme-toggle-btn {
+padding: 0.42rem 0.5rem;
+}
+
+.cmd-btn {
+padding: 0.42rem 0.65rem;
+font-size: 0.78rem;
+}
+
+.nav-links {
+display: flex;
+order: 3;
+width: 100%;
+justify-content: space-between;
+align-items: center;
+gap: 0.5rem;
+padding-top: 0.55rem;
+border-top: 1px solid var(--border);
+}
+
+.nav-links a {
+font-size: 0.82rem;
+padding: 0.25rem 0.2rem;
+white-space: nowrap;
+}
+
+.cmd-btn kbd {
+display: none;
+}
+
+.section {
+padding: 2.5rem 0;
+scroll-margin-top: 108px;
+}
+
+.hero {
+padding: 2rem 0 2.5rem;
+}
+
+.hero h1 {
+font-size: 2rem;
+margin-bottom: 0.9rem;
+}
+
+.hero-desc {
+font-size: 0.94rem;
+margin-bottom: 1.35rem;
+}
+
+.hero-actions {
+gap: 0.55rem;
+}
+
+.hero-actions .btn {
+padding: 0.55rem 0.9rem;
+font-size: 0.84rem;
+}
+
+.term-row {
+grid-template-columns: 1fr;
+gap: 0.15rem;
+font-size: 0.76rem;
+padding-bottom: 0.55rem;
+}
+
+.term-key {
+font-size: 0.68rem;
+letter-spacing: 0.04em;
+}
+
+.section-header,
+.section-header-single {
+display: flex;
+flex-direction: column;
+align-items: flex-start;
+justify-content: flex-start;
+text-align: left;
+gap: 0.75rem;
+margin-bottom: 1.5rem;
+}
+
+.section-header > div {
+width: 100%;
+text-align: left;
+}
+
+.filter-group {
+flex-wrap: nowrap;
+overflow-x: auto;
+width: 100%;
+padding-bottom: 0.35rem;
+-webkit-overflow-scrolling: touch;
+}
+
+.filter-btn {
+white-space: nowrap;
+flex-shrink: 0;
+}
+
+.timeline {
+padding-left: 1.25rem;
+gap: 1.75rem;
+}
+
+.timeline-dot {
+left: -1.62rem;
+}
+
+.skill-card-head {
+flex-direction: column;
+align-items: flex-start;
+gap: 0.35rem;
+}
+
+.contact-actions .btn {
+width: 100%;
+justify-content: center;
+}
+
+.footer-inner {
+flex-direction: column;
+align-items: center;
+text-align: center;
+gap: 0.4rem;
+}
+}
+/* ... existing code ... */
+
+
 /* =========================================
 1. Design Tokens & Reset
    ========================================= */
