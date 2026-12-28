@@ -310,6 +310,7 @@ document.addEventListener('DOMContentLoaded', () => {
     { label: 'Go to Education & Milestones', shortcut: 'SEC 02', action: () => scrollToSection('#education') },
     { label: 'Go to Technical Stack', shortcut: 'SEC 03', action: () => scrollToSection('#skills') },
     { label: 'Go to Contact', shortcut: 'SEC 04', action: () => scrollToSection('#contact') },
+    { label: 'Switch Dark / Light Theme', shortcut: 'THEME', action: () => toggleTheme() },
     { label: 'Copy Email Address', shortcut: 'EMAIL', action: () => copyEmail('sakshamc2707@gmail.com', document.getElementById('copy-email-hero')) },
     { label: 'Open GitHub Profile', shortcut: 'LINK', action: () => window.open('https://github.com/sakshamC2007', '_blank', 'noopener') },
     { label: 'Open LinkedIn Profile', shortcut: 'LINK', action: () => window.open('https://www.linkedin.com/in/saksham-chauhan-564a623b9', '_blank', 'noopener') }
@@ -365,7 +366,73 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // =========================================
-  // 6. Brand Button & Global Keyboard Shortcuts
+  // 6. Theme Toggle (Circular Spread Animation)
+  // =========================================
+  const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeToggleLabel = document.getElementById('theme-toggle-label');
+
+  function applyTheme(theme) {
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'light');
+      if (themeToggleLabel) themeToggleLabel.textContent = 'Dark';
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+      if (themeToggleLabel) themeToggleLabel.textContent = 'Light';
+    }
+    try {
+      localStorage.setItem('saksham-theme', theme);
+    } catch (e) {}
+  }
+
+  function toggleTheme(event) {
+    const current = document.documentElement.getAttribute('data-theme') || 'dark';
+    const nextTheme = current === 'dark' ? 'light' : 'dark';
+
+    // Fallback for browsers that do not support View Transitions
+    if (!document.startViewTransition) {
+      applyTheme(nextTheme);
+      return;
+    }
+
+    const rect = themeToggleBtn ? themeToggleBtn.getBoundingClientRect() : null;
+    const x = event && event.clientX ? event.clientX : rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+    const y = event && event.clientY ? event.clientY : rect ? rect.top + rect.height / 2 : 0;
+
+    const endRadius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    );
+
+    const transition = document.startViewTransition(() => {
+      applyTheme(nextTheme);
+    });
+
+    transition.ready.then(() => {
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${endRadius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 600,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      );
+    });
+  }
+
+  // Sync label on load
+  applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', (e) => toggleTheme(e));
+  }
+
+  // =========================================
+  // 7. Brand Button & Global Keyboard Shortcuts
   // =========================================
   const brandNavBtn = document.getElementById('brand-nav-btn');
   if (brandNavBtn) {
