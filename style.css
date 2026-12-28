@@ -1,5 +1,5 @@
 /* =========================================
-   1. Design Tokens & Reset
+1. Design Tokens & Reset
    ========================================= */
 :root {
   --bg: #09090b;
@@ -15,6 +15,35 @@
   --radius: 12px;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
+}
+
+/* Navy & Cream Light Theme Variables */
+[data-theme="light"] {
+  --bg: #faf6ef;
+  --surface: #fffdf9;
+  --surface-hover: #f2ebe0;
+  --border: #dfd5c5;
+  --border-hover: #c5b8a3;
+  --text: #0f2137;
+  --text-secondary: #334863;
+  --text-muted: #60728a;
+  --accent: #1d3c6a;
+  --accent-dim: rgba(29, 60, 106, 0.1);
+}
+
+/* Circular Theme Spread Animation (View Transitions API) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
 }
 
 * {
@@ -49,6 +78,11 @@ body {
   z-index: -1;
 }
 
+[data-theme="light"] .bg-dots {
+  background-image: radial-gradient(#c5b8a3 1px, transparent 1px);
+  opacity: 0.45;
+}
+
 .container {
   width: 100%;
   max-width: 100%;
@@ -61,7 +95,7 @@ body {
 }
 
 /* =========================================
-   2. Sticky Navbar
+2. Sticky Navbar
    ========================================= */
 .navbar {
   position: sticky;
@@ -70,6 +104,10 @@ body {
   background: rgba(9, 9, 11, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
+}
+
+[data-theme="light"] .navbar {
+  background: rgba(250, 246, 239, 0.88);
 }
 
 .nav-inner {
@@ -131,6 +169,12 @@ body {
   color: var(--text);
 }
 
+.nav-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
 .cmd-btn {
   display: inline-flex;
   align-items: center;
@@ -142,12 +186,28 @@ body {
   padding: 0.4rem 0.7rem;
   border-radius: 8px;
   cursor: pointer;
-  transition: border-color 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
 }
 
 .cmd-btn:hover {
   border-color: var(--border-hover);
   color: var(--text);
+}
+
+.theme-toggle-btn {
+  gap: 0.4rem;
+}
+
+.icon-moon {
+  display: none;
+}
+
+[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+[data-theme="light"] .icon-moon {
+  display: inline-block;
 }
 
 kbd {
@@ -161,7 +221,7 @@ kbd {
 }
 
 /* =========================================
-   3. Hero & Terminal Status Card
+3. Hero & Terminal Status Card
    ========================================= */
 .hero {
   padding: 4.5rem 0 4rem;
@@ -186,6 +246,10 @@ kbd {
   padding: 0.35rem 0.85rem;
   border-radius: 999px;
   margin-bottom: 1.35rem;
+}
+
+[data-theme="light"] .status-badge {
+  border-color: rgba(29, 60, 106, 0.28);
 }
 
 .pulse-dot {
@@ -232,6 +296,10 @@ kbd {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
 }
 
+[data-theme="light"] .hero-terminal {
+  box-shadow: 0 12px 32px rgba(15, 33, 55, 0.08);
+}
+
 .terminal-bar {
   display: flex;
   align-items: center;
@@ -239,6 +307,10 @@ kbd {
   padding: 0.7rem 1rem;
   background: #141417;
   border-bottom: 1px solid var(--border);
+}
+
+[data-theme="light"] .terminal-bar {
+  background: #f2ebe0;
 }
 
 .dot {
@@ -286,6 +358,10 @@ kbd {
   border-bottom: 1px solid rgba(39, 39, 42, 0.6);
 }
 
+[data-theme="light"] .term-row {
+  border-bottom-color: rgba(223, 213, 197, 0.8);
+}
+
 .term-row:last-child {
   border-bottom: none;
   padding-bottom: 0;
@@ -305,7 +381,7 @@ kbd {
 }
 
 /* =========================================
-   4. Buttons & Section Layout
+4. Buttons & Section Layout
    ========================================= */
 .btn {
   display: inline-flex;
@@ -329,7 +405,7 @@ kbd {
 }
 
 .btn-primary:hover {
-  background: #e4e4e7;
+  opacity: 0.9;
 }
 
 .btn-secondary {
@@ -392,7 +468,7 @@ h2 {
 }
 
 /* =========================================
-   5. Projects & Builds
+5. Projects & Builds (3 Columns Desktop)
    ========================================= */
 .filter-group {
   display: flex;
@@ -423,9 +499,13 @@ h2 {
   border-color: rgba(16, 185, 129, 0.35);
 }
 
+[data-theme="light"] .filter-btn.active {
+  border-color: rgba(29, 60, 106, 0.35);
+}
+
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -460,6 +540,14 @@ h2 {
   transition: opacity 0.3s ease;
 }
 
+[data-theme="light"] .project-card::before {
+  background: radial-gradient(
+    450px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(29, 60, 106, 0.07),
+    transparent 40%
+  );
+}
+
 .project-card:hover::before {
   opacity: 1;
 }
@@ -473,6 +561,10 @@ h2 {
   align-items: center;
   justify-content: center;
   overflow: hidden;
+}
+
+[data-theme="light"] .card-media {
+  background: #f2ebe0;
 }
 
 .card-media img,
@@ -528,49 +620,6 @@ h2 {
 }
 
 .tag {
-   .card-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.65rem;
-  margin-top: 1.15rem;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border);
-}
-
-.card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-family: var(--font-mono);
-  font-size: 0.76rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  padding: 0.32rem 0.65rem;
-  border-radius: 6px;
-  text-decoration: none;
-  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
-}
-
-.card-link:hover {
-  color: var(--text);
-  border-color: var(--border-hover);
-  background: var(--surface-hover);
-}
-
-.card-link-live {
-  color: var(--accent);
-  border-color: rgba(16, 185, 129, 0.3);
-  background: var(--accent-dim);
-}
-
-.card-link-live:hover {
-  color: #34d399;
-  border-color: rgba(16, 185, 129, 0.55);
-  background: rgba(16, 185, 129, 0.18);
-}
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-secondary);
@@ -581,7 +630,7 @@ h2 {
 }
 
 /* =========================================
-   6. Education & Active Learning Track
+6. Education & Active Learning Track
    ========================================= */
 .edu-split {
   display: grid;
@@ -634,6 +683,10 @@ h2 {
   border: 1px solid rgba(16, 185, 129, 0.25);
   padding: 0.12rem 0.5rem;
   border-radius: 4px;
+}
+
+[data-theme="light"] .badge {
+  border-color: rgba(29, 60, 106, 0.25);
 }
 
 .timeline-item h3 {
@@ -702,7 +755,7 @@ h2 {
 }
 
 /* =========================================
-   7. Technical Stack
+7. Technical Stack
    ========================================= */
 .skills-grid {
   display: grid;
@@ -754,10 +807,20 @@ h2 {
   border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
+[data-theme="light"] .badge-core {
+  border-color: rgba(29, 60, 106, 0.3);
+}
+
 .badge-explored {
   color: #60a5fa;
   background: rgba(96, 165, 250, 0.12);
   border: 1px solid rgba(96, 165, 250, 0.28);
+}
+
+[data-theme="light"] .badge-explored {
+  color: #1e40af;
+  background: rgba(30, 64, 175, 0.08);
+  border-color: rgba(30, 64, 175, 0.25);
 }
 
 .badge-learning {
@@ -766,8 +829,14 @@ h2 {
   border: 1px solid rgba(251, 191, 36, 0.28);
 }
 
+[data-theme="light"] .badge-learning {
+  color: #92400e;
+  background: rgba(146, 64, 14, 0.08);
+  border-color: rgba(146, 64, 14, 0.25);
+}
+
 /* =========================================
-   8. Contact & Footer
+8. Contact & Footer
    ========================================= */
 .contact-desc {
   color: var(--text-secondary);
@@ -790,7 +859,7 @@ h2 {
 }
 
 /* =========================================
-   9. Modals & Command Palette
+9. Modals & Command Palette
    ========================================= */
 .modal-backdrop {
   position: fixed;
@@ -802,6 +871,10 @@ h2 {
   justify-content: center;
   padding: 1rem;
   z-index: 50;
+}
+
+[data-theme="light"] .modal-backdrop {
+  background: rgba(15, 33, 55, 0.45);
 }
 
 .modal-card {
@@ -946,8 +1019,14 @@ h2 {
 }
 
 /* =========================================
-   10. Responsive Breakpoints (Tablet & Mobile)
+10. Responsive Breakpoints (Tablet & Mobile)
    ========================================= */
+@media (max-width: 1024px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 900px) {
   .hero-grid,
   .edu-split {
@@ -956,6 +1035,10 @@ h2 {
 }
 
 @media (max-width: 768px) {
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
   .nav-inner {
     height: auto;
     flex-wrap: wrap;
