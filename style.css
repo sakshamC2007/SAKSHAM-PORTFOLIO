@@ -1,3 +1,12 @@
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+  animation: modalContentIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.17s both;
+}
 html {
   scroll-behavior: smooth;
   background-color: var(--bg);
