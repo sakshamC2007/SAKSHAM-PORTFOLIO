@@ -885,9 +885,8 @@ h2 {
 }
 
 /* =========================================
-9. Modals & Command Palette (Soft Open)
+9. Modals & Command Palette (Original Layout + Fluid Animation)
    ========================================= */
-
 @keyframes backdropFadeIn {
   from {
     opacity: 0;
@@ -951,7 +950,7 @@ h2 {
 .modal-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 14px;
   max-width: 640px;
   width: 100%;
   max-height: 90vh;
@@ -967,25 +966,82 @@ h2 {
   box-shadow: 0 24px 60px -16px rgba(15, 33, 55, 0.18);
 }
 
-/* Staggered reveal for content inside the project modal */
-.modal-card .modal-header {
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
   animation: modalContentIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
 }
-.modal-card .modal-media {
+
+.modal-media {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #141418;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   animation: modalContentIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.09s both;
 }
-.modal-card .modal-desc,
-.modal-card .modal-block {
+
+.modal-media img,
+.modal-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-desc {
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin-bottom: 1.5rem;
   animation: modalContentIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.13s both;
 }
-.modal-card .modal-footer {
+
+.modal-block {
+  margin-bottom: 1.5rem;
+  animation: modalContentIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.13s both;
+}
+
+.modal-block h4 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.65rem;
+}
+
+.modal-list {
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.modal-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
   animation: modalContentIn 0.36s cubic-bezier(0.16, 1, 0.3, 1) 0.17s both;
 }
 
 .cmd-card {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
+  border-radius: var(--radius);
   max-width: 500px;
   width: 100%;
   overflow: hidden;
@@ -999,19 +1055,63 @@ h2 {
   box-shadow: 0 24px 60px -16px rgba(15, 33, 55, 0.18);
 }
 
+.cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.9rem 1.1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.cmd-input-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.cmd-results {
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 0.5rem;
+}
+
+.cmd-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0.65rem 0.85rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.cmd-item:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .modal-backdrop,
   .modal-card,
   .cmd-card,
-  .modal-card .modal-header,
-  .modal-card .modal-media,
-  .modal-card .modal-desc,
-  .modal-card .modal-block,
-  .modal-card .modal-footer {
+  .modal-header,
+  .modal-media,
+  .modal-desc,
+  .modal-block,
+  .modal-footer {
     animation: none;
   }
 }
-
 /* =========================================
 10. Responsive Breakpoints (Tablet & Mobile)
    ========================================= */
